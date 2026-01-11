@@ -1,0 +1,33 @@
+[2026-01-11T17:02:23.735+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-11T17:02:23.752+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: Uber_data_analysis.Data_calculation scheduled__2026-01-10T12:05:00+00:00 [queued]>
+[2026-01-11T17:02:23.760+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: Uber_data_analysis.Data_calculation scheduled__2026-01-10T12:05:00+00:00 [queued]>
+[2026-01-11T17:02:23.761+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-01-11T17:02:23.773+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): Data_calculation> on 2026-01-10 12:05:00+00:00
+[2026-01-11T17:02:23.779+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=779) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-01-11T17:02:23.780+0000] {standard_task_runner.py:63} INFO - Started process 780 to run task
+[2026-01-11T17:02:23.782+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'Uber_data_analysis', 'Data_calculation', 'scheduled__2026-01-10T12:05:00+00:00', '--job-id', '31', '--raw', '--subdir', 'DAGS_FOLDER/uber-dag.py', '--cfg-path', '/tmp/tmpu8wr7451']
+[2026-01-11T17:02:23.783+0000] {standard_task_runner.py:91} INFO - Job 31: Subtask Data_calculation
+[2026-01-11T17:02:23.823+0000] {task_command.py:426} INFO - Running <TaskInstance: Uber_data_analysis.Data_calculation scheduled__2026-01-10T12:05:00+00:00 [running]> on host 876965dea011
+[2026-01-11T17:02:23.890+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='Uber_data_analysis' AIRFLOW_CTX_TASK_ID='Data_calculation' AIRFLOW_CTX_EXECUTION_DATE='2026-01-10T12:05:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-01-10T12:05:00+00:00'
+[2026-01-11T17:02:23.891+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-11T17:02:40.770+0000] {uber-dag.py:224} INFO - The driver who has maximum number of trips is: 12.
+The number of trips completed by the driver 12 is: 113.
+The most trips completed in a single date is: 2012-09-22 are: 248 trips.
+The highest number of trips down in 24 hours time frame is: 278.
+the maximum number of requests received in an hour is 46 and recieved on 2012-09-21 23:00:00.
+The percentage of requests received in the weekend is: 48.33153928955867.
+The percentage of trips completed in the weekend is: 47.69230769230769.
+The percentage of left off occurred in the weekend is: 50.10141987829615.
+The percentage of requests received in the weekday is: 51.66846071044133.
+The percentage of trips completed in the weekday is: 52.307692307692314.
+The percentage of left off occurred in the weekday is: 49.89858012170386.
+The percentage of weekend zeroes are: 20.994%.
+The bussisest hour start from: 2012-09-21 17:00:00 and total request received: 231.
+[2026-01-11T17:02:40.772+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-01-11T17:02:40.776+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-11T17:02:40.795+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=Uber_data_analysis, task_id=Data_calculation, run_id=scheduled__2026-01-10T12:05:00+00:00, execution_date=20260110T120500, start_date=20260111T170223, end_date=20260111T170240
+[2026-01-11T17:02:40.847+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-01-11T17:02:40.863+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-01-11T17:02:40.866+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

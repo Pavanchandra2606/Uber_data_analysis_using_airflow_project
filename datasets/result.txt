@@ -1,0 +1,13 @@
+The driver who has maximum number of trips is: 12.
+The number of trips completed by the driver 12 is: 113.
+The most trips completed in a single date is: 2012-09-22 are: 248 trips.
+The highest number of trips down in 24 hours time frame is: 278.
+the maximum number of requests received in an hour is 46 and recieved on 2012-09-21 23:00:00.
+The percentage of requests received in the weekend is: 48.33153928955867.
+The percentage of trips completed in the weekend is: 47.69230769230769.
+The percentage of left off occurred in the weekend is: 50.10141987829615.
+The percentage of requests received in the weekday is: 51.66846071044133.
+The percentage of trips completed in the weekday is: 52.307692307692314.
+The percentage of left off occurred in the weekday is: 49.89858012170386.
+The percentage of weekend zeroes are: 20.994%.
+The bussisest hour start from: 2012-09-21 17:00:00 and total request received: 231.

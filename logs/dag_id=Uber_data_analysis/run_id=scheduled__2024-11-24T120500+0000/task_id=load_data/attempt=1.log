@@ -1,0 +1,53 @@
+[2025-11-23T15:13:18.325+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-11-23T15:13:18.364+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: Uber_data_analysis.load_data scheduled__2024-11-24T12:05:00+00:00 [queued]>
+[2025-11-23T15:13:18.375+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: Uber_data_analysis.load_data scheduled__2024-11-24T12:05:00+00:00 [queued]>
+[2025-11-23T15:13:18.375+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-11-23T15:13:18.392+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): load_data> on 2024-11-24 12:05:00+00:00
+[2025-11-23T15:13:18.402+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=169) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-11-23T15:13:18.406+0000] {standard_task_runner.py:63} INFO - Started process 191 to run task
+[2025-11-23T15:13:18.404+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'Uber_data_analysis', 'load_data', 'scheduled__2024-11-24T12:05:00+00:00', '--job-id', '18', '--raw', '--subdir', 'DAGS_FOLDER/uber-dag.py', '--cfg-path', '/tmp/tmp1yjlv__w']
+[2025-11-23T15:13:18.411+0000] {standard_task_runner.py:91} INFO - Job 18: Subtask load_data
+[2025-11-23T15:13:18.516+0000] {task_command.py:426} INFO - Running <TaskInstance: Uber_data_analysis.load_data scheduled__2024-11-24T12:05:00+00:00 [running]> on host fd5ee01e200a
+[2025-11-23T15:13:18.672+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='Uber_data_analysis' AIRFLOW_CTX_TASK_ID='load_data' AIRFLOW_CTX_EXECUTION_DATE='2024-11-24T12:05:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2024-11-24T12:05:00+00:00'
+[2025-11-23T15:13:18.675+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-11-23T15:13:18.844+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-11-23T15:13:18.846+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/uber-dag.py", line 15, in load_data
+    spark = SparkSession.builder.appName("uberDataAnalysis").getOrCreate()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pyspark/sql/session.py", line 497, in getOrCreate
+    sc = SparkContext.getOrCreate(sparkConf)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pyspark/context.py", line 515, in getOrCreate
+    SparkContext(conf=conf or SparkConf())
+  File "/home/airflow/.local/lib/python3.12/site-packages/pyspark/context.py", line 201, in __init__
+    SparkContext._ensure_initialized(self, gateway=gateway, conf=conf)
+  File "/home/airflow/.local/lib/python3.12/site-packages/pyspark/context.py", line 436, in _ensure_initialized
+    SparkContext._gateway = gateway or launch_gateway(conf)
+                                       ^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pyspark/java_gateway.py", line 107, in launch_gateway
+    raise PySparkRuntimeError(
+pyspark.errors.exceptions.base.PySparkRuntimeError: [JAVA_GATEWAY_EXITED] Java gateway process exited before sending its port number.
+[2025-11-23T15:13:18.862+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=Uber_data_analysis, task_id=load_data, run_id=scheduled__2024-11-24T12:05:00+00:00, execution_date=20241124T120500, start_date=20251123T151318, end_date=20251123T151318
+[2025-11-23T15:13:18.886+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 18 for task load_data ([JAVA_GATEWAY_EXITED] Java gateway process exited before sending its port number.; 191)
+[2025-11-23T15:13:18.913+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-11-23T15:13:18.936+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-11-23T15:13:18.941+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

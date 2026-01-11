@@ -1,0 +1,20 @@
+[2026-01-11T17:02:15.906+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-01-11T17:02:15.934+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: Uber_data_analysis.Extending_numerical_data scheduled__2026-01-10T12:05:00+00:00 [queued]>
+[2026-01-11T17:02:15.948+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: Uber_data_analysis.Extending_numerical_data scheduled__2026-01-10T12:05:00+00:00 [queued]>
+[2026-01-11T17:02:15.949+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2026-01-11T17:02:15.968+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): Extending_numerical_data> on 2026-01-10 12:05:00+00:00
+[2026-01-11T17:02:15.974+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=570) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-01-11T17:02:15.976+0000] {standard_task_runner.py:63} INFO - Started process 571 to run task
+[2026-01-11T17:02:15.976+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'Uber_data_analysis', 'Extending_numerical_data', 'scheduled__2026-01-10T12:05:00+00:00', '--job-id', '30', '--raw', '--subdir', 'DAGS_FOLDER/uber-dag.py', '--cfg-path', '/tmp/tmp79kn44ps']
+[2026-01-11T17:02:15.977+0000] {standard_task_runner.py:91} INFO - Job 30: Subtask Extending_numerical_data
+[2026-01-11T17:02:16.023+0000] {task_command.py:426} INFO - Running <TaskInstance: Uber_data_analysis.Extending_numerical_data scheduled__2026-01-10T12:05:00+00:00 [running]> on host 876965dea011
+[2026-01-11T17:02:16.086+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='Uber_data_analysis' AIRFLOW_CTX_TASK_ID='Extending_numerical_data' AIRFLOW_CTX_EXECUTION_DATE='2026-01-10T12:05:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-01-10T12:05:00+00:00'
+[2026-01-11T17:02:16.087+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-01-11T17:02:23.036+0000] {python.py:237} INFO - Done. Returned value was: None
+[2026-01-11T17:02:23.039+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-01-11T17:02:23.048+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=Uber_data_analysis, task_id=Extending_numerical_data, run_id=scheduled__2026-01-10T12:05:00+00:00, execution_date=20260110T120500, start_date=20260111T170215, end_date=20260111T170223
+[2026-01-11T17:02:23.089+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-01-11T17:02:23.104+0000] {taskinstance.py:3498} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-01-11T17:02:23.107+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
